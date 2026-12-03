@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>رحلة في عالم الأحياء</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-icon">🧬</div>
+    <div>
+      <h1>رحلة في عالم الأحياء</h1>
+      <p>منصتك للتعلم والمراجعة والاستعداد للتحصيلي</p>
+    </div>
+  </div>
+
+  <div class="topbar-actions">
+    <span id="studentBadge" class="student-badge hidden"></span>
+    <button class="secondary-btn small-btn" onclick="openStudentModal()">بيانات الطالبة</button>
+    <button class="home-btn" onclick="goHome()">الرئيسية</button>
+  </div>
+</header>
+
+<!-- نافذة إدخال بيانات الطالبة -->
+<div id="studentModal" class="modal hidden">
+  <div class="modal-card">
+    <span class="eyebrow">الأيقونة الأولى: بيانات الطالبة</span>
+    <h2>أهلاً بكِ في رحلتك العلمية</h2>
+    <p>أدخلي اسمكِ ليظهر داخل المنصة أثناء التصفح والمراجعة والاختبارات.</p>
+    <input type="text" id="studentNameInput" placeholder="اكتبي اسم الطالبة هنا..." maxlength="50">
+    <div class="modal-actions">
+      <button class="primary-btn" onclick="saveStudentName()">حفظ الاسم</button>
+      <button class="secondary-btn" onclick="closeStudentModal()">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<main>
+  <!-- الصفحة الرئيسية -->
+  <section id="homePage">
+    <div class="hero">
+      <div class="hero-content">
+        <span class="eyebrow" id="heroWelcome">منصتك للتعلم والمراجعة والاستعداد للتحصيلي</span>
+        <h2>رحلة في عالم الأحياء</h2>
+        <p>منصتك للتعلم والمراجعة والاستعداد للتحصيلي — فهارس الدروس، خرائط المفاهيم، الإثراءات، الاختبارات القصيرة، وبنك التحصيلي الشامل.</p>
+        <div class="hero-buttons">
+          <button onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'})">
+            مراجعة الدروس ←
+          </button>
+          <button class="hero-tahsili-btn" onclick="openTahsiliHub()">
+            اختبار التحصيلي 
+          </button>
+        </div>
+      </div>
+      <div class="hero-art">🌿🧬</div>
+    </div>
+
+    <!-- الأيقونات الرئيسية الثلاث -->
+    <div class="pillars-grid">
+      <button class="pillar-card" onclick="openStudentModal()">
+        <span class="pillar-icon">👩‍🎓</span>
+        <b>1. بيانات الطالبة</b>
+        <small id="pillarStudentDesc">إدخال اسم الطالبة ليظهر داخل المنصة</small>
+      </button>
+
+      <button class="pillar-card" onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'})">
+        <span class="pillar-icon">📚</span>
+        <b>2. مراجعة الدروس</b>
+        <small>4 مقررات: أحياء 1، أحياء 2-1، أحياء 2-2، علم البيئة</small>
+      </button>
+
+      <button class="pillar-card" onclick="openTahsiliHub()">
+        <span class="pillar-icon">🎯</span>
+        <b>3. اختبار التحصيلي</b>
+        <small>سؤال (25 لكل مقرر)  </small>
+      </button>
+    </div>
+
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">مراجعة الدروس</span>
+        <h2>اختاري المقرر الدراسي</h2>
+        <p>كل مقرر يحتوي على: فهرس الدروس مع مقاطع الشرح، خرائط المفاهيم، الإثراءات، واختبار قصير من 5 أسئلة.</p>
+      </div>
+    </div>
+
+    <div id="courses" class="course-grid"></div>
+
+    <div class="stats">
+      <div><strong>4</strong><span>مقررات دراسية</span></div>
+      <div><strong>100</strong><span>سؤال تحصيلي (25 لكل مقرر)</span></div>
+      <div><strong>4</strong><span>أقسام داخل كل مقرر</span></div>
+    </div>
+  </section>
+
+  <!-- صفحة المقرر المختار -->
+  <section id="coursePage" class="hidden">
+    <button class="back-btn" onclick="goHome()">← العودة للرئيسية</button>
+    <div id="courseBanner" class="course-banner"></div>
+    <div class="main-options">
+      <button class="main-option learning" onclick="showLearning()">
+        <span class="option-icon">📚</span>
+        <span><b>أقسام مراجعة المقرر</b><small>الفهرس والشرح • خرائط المفاهيم • الإثراءات • اختبار 5 أسئلة</small></span>
+        <span class="arrow">←</span>
+      </button>
+      <button class="main-option tahsili" onclick="startTahsili(currentCourse)">
+        <span class="option-icon">🎯</span>
+        <span><b>اختبار التحصيلي للمقرر</b><small>     </small></span>
+        <span class="arrow">←</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- صفحة أقسام المقرر الأربعة -->
+  <section id="learningPage" class="hidden">
+    <button class="back-btn" onclick="openCourse(currentCourse)">← العودة للمقرر</button>
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">مراجعة الدروس</span>
+        <h2 id="learningCourseTitle"></h2>
+        <p id="learningCourseName"></p>
+      </div>
+    </div>
+    <div class="learning-grid">
+      <button class="learning-card" onclick="showSection('index')">
+        <span>1️⃣</span>
+        <b>فهرس الدروس مع مقاطع الشرح</b>
+        <small>العناوين الدقيقة للفصول والدروس مع روابط الشرح</small>
+      </button>
+      <button class="learning-card" onclick="showSection('maps')">
+        <span>2️⃣</span>
+        <b>خرائط المفاهيم</b>
+        <small>تدرج هرمي بأسهم وعقد مفاهيمية للمقرر</small>
+      </button>
+      <button class="learning-card" onclick="showSection('enrichment')">
+        <span>3️⃣</span>
+        <b>قسم الإثراءات</b>
+        <small>معلومات إثرائية وتطبيقات علمية مختارة</small>
+      </button>
+      <button class="learning-card" onclick="startShortQuiz()">
+        <span>4️⃣</span>
+        <b>اختبار قصير من 5 أسئلة</b>
+        <small>قياس سريع لاستيعاب مفاهيم المقرر</small>
+      </button>
+    </div>
+  </section>
+
+  <!-- صفحة عرض المحتوى (الفهرس / خرائط المفاهيم / الإثراءات) -->
+  <section id="contentPage" class="hidden">
+    <button class="back-btn" onclick="showLearning()">← العودة لأقسام المقرر</button>
+    <div id="contentTitle" class="section-heading"></div>
+    <div id="contentArea"></div>
+  </section>
+
+  <!-- صفحة مركز اختبارات التحصيلي (100 سؤال = 4 × 25) -->
+  <section id="tahsiliHubPage" class="hidden">
+    <button class="back-btn" onclick="goHome()">← العودة للرئيسية</button>
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">الأيقونة الثالثة: اختبار التحصيلي</span>
+        <h2>بنك أسئلة التحصيلي (100 سؤال)</h2>
+        <p>25 سؤالًا لكل مقرر (أحياء 1، أحياء 2-1، أحياء 2-2، علم البيئة) بأسلوب تدريبي مستوحى من تنظيم منصة نواه للتحصيلي.</p>
+      </div>
+    </div>
+
+    <div class="tahsili-banner">
+      <div>
+        <h3>الاختبار التحصيلي الشامل </h3>
+        <p>يجمع 25 سؤالًا من كل مقرر من المقررات الأربعة مع شرح وتفسير فوري بعد كل إجابة.</p>
+      </div>
+      <button class="primary-btn" onclick="startAllTahsili()">بدء الاختبار الشامل (100 سؤال) ←</button>
+    </div>
+
+    <div id="tahsiliCoursesGrid" class="course-grid"></div>
+  </section>
+
+  <!-- صفحة الاختبار -->
+  <section id="quizPage" class="hidden">
+    <div class="quiz-top">
+      <button class="back-btn" onclick="exitQuiz()">← خروج</button>
+      <span id="quizType"></span>
+    </div>
+    <div class="quiz-progress">
+      <div id="progressBar"></div>
+    </div>
+    <div class="quiz-meta">
+      <span id="questionNumber"></span>
+      <span id="questionCourse"></span>
+    </div>
+    <div class="question-card">
+      <h2 id="questionText"></h2>
+      <div id="answersArea"></div>
+      <div id="feedback" class="feedback hidden"></div>
+      <button id="nextQuestion" class="primary-btn hidden" onclick="nextQuestion()">السؤال التالي ←</button>
+    </div>
+  </section>
+
+  <!-- صفحة النتيجة -->
+  <section id="resultPage" class="hidden">
+    <div class="result-card">
+      <div class="result-icon">🏆</div>
+      <span class="eyebrow" id="resultStudentLabel">اكتملت الرحلة</span>
+      <h2>أحسنتِ! انتهى الاختبار</h2>
+      <div id="resultScore" class="score"></div>
+      <p id="resultMessage"></p>
+      <div class="result-actions">
+        <button class="primary-btn" onclick="restartQuiz()">إعادة الاختبار</button>
+        <button class="secondary-btn" onclick="goHome()">العودة للرئيسية</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>🧬 رحلة في عالم الأحياء</div>
+  <p>منصتك للتعلم والمراجعة والاستعداد للتحصيلي</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
